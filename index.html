@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIRSTHOLZ – Zimmerei & Holzbau (Demo)</title>
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --zeitung: #F2EDE2;
+  --tinte: #1E1A14;
+  --balken: #A96F35;
+  --linie: #1E1A14;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'EB Garamond', serif;
+  background: var(--zeitung);
+  color: var(--tinte);
+  overflow-x: hidden;
+  padding: 26px 40px 40px;
+}
+/* ── MAGAZIN-/ZEITUNGSLAYOUT ── */
+.meta-zeile {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+  padding-bottom: 12px;
+}
+.meta-zeile .mitte { color: var(--balken); }
+/* Titelkopf zwischen Doppellinien */
+.titelkopf {
+  border-top: 3px solid var(--linie);
+  border-bottom: 1px solid var(--linie);
+  padding: 34px 0 30px;
+  position: relative;
+}
+.titelkopf::before {
+  content: '';
+  position: absolute; top: 6px; left: 0; right: 0;
+  height: 1px; background: var(--linie);
+}
+h1 {
+  font-weight: 500;
+  font-size: clamp(3rem, 7.8vw, 6rem);
+  line-height: 0.98;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+h1 em { font-style: italic; color: var(--balken); }
+.unterschlagzeile {
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: #6E6353;
+  margin-top: 18px;
+}
+.unterschlagzeile b { color: var(--balken); font-weight: 500; }
+/* Editorial-Spalten */
+.editorial {
+  display: grid;
+  grid-template-columns: 1.05fr 0.9fr 0.65fr;
+  gap: 0;
+  border-bottom: 1px solid var(--linie);
+}
+.spalte { padding: 30px 30px 34px; }
+.spalte + .spalte { border-left: 1px solid var(--linie); }
+/* Artikel mit Initial */
+.artikel p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  text-align: justify;
+  hyphens: auto;
+  margin-bottom: 14px;
+}
+.artikel p:first-of-type::first-letter {
+  font-size: 4.6rem;
+  line-height: 0.8;
+  float: left;
+  padding: 8px 10px 0 0;
+  color: var(--balken);
+  font-weight: 500;
+}
+.artikel-ctas { display: flex; gap: 18px; margin-top: 22px; align-items: center; }
+.btn-voll {
+  background: var(--tinte); color: var(--zeitung);
+  padding: 13px 26px;
+  font-family: 'Oswald', sans-serif; font-size: 0.74rem;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none;
+}
+.btn-line {
+  color: var(--tinte); text-decoration: none;
+  font-style: italic; font-size: 1rem;
+  border-bottom: 1px solid var(--balken);
+}
+/* Bild-Panel: Dachstuhl-„Stich" */
+.stich {
+  position: relative;
+  min-height: 420px;
+  background:
+    repeating-linear-gradient(0deg, rgba(30,26,20,0.05) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #E7DFCF 0%, #DDD2BC 100%);
+  display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+}
+.stich svg { display: block; width: 92%; height: auto; margin-bottom: 34px; }
+.stich figcaption {
+  position: absolute; bottom: 10px; left: 0; right: 0;
+  text-align: center;
+  font-style: italic; font-size: 0.78rem; color: #6E6353;
+}
+/* Marginalie */
+.marginalie { font-family: 'Oswald', sans-serif; }
+.marginalie h3 {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--balken);
+  border-bottom: 1px solid var(--linie);
+  padding-bottom: 10px; margin-bottom: 16px;
+}
+.marg-fakt { padding: 12px 0; border-bottom: 1px dotted rgba(30,26,20,0.35); }
+.marg-fakt strong { font-size: 1.5rem; font-weight: 600; display: block; line-height: 1.1; }
+.marg-fakt span { font-family: 'EB Garamond', serif; font-style: italic; font-size: 0.85rem; color: #6E6353; }
+/* Rubriken-Zeile */
+.rubriken {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-bottom: 3px solid var(--linie);
+}
+.rubrik { padding: 22px 30px 26px; }
+.rubrik + .rubrik { border-left: 1px solid var(--linie); }
+.rubrik h4 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.rubrik h4 span { color: var(--balken); margin-right: 8px; }
+.rubrik p { font-size: 0.92rem; font-style: italic; line-height: 1.6; color: #4E4436; }
+.fussnote {
+  display: flex; justify-content: space-between;
+  padding-top: 14px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6E6353;
+}
+/* ── Baubuch-Galerie ── */
+.baubuch { border-top: 3px solid var(--linie); padding: 34px 0; }
+.baubuch-kopf { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+.baubuch-kopf .lbl { font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--balken); }
+.baubuch-kopf h2 { font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.baubuch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.bb-bild { height: 200px; position: relative; background: repeating-linear-gradient(0deg, rgba(30,26,20,0.05) 0 1px, transparent 1px 7px), linear-gradient(180deg, #E7DFCF, #DDD2BC); }
+.bb-bild svg { position: absolute; inset: 14% 10%; width: 80%; height: 72%; }
+.bb-item figcaption { font-style: italic; font-size: 0.82rem; color: #6E6353; padding-top: 8px; }
+/* ── Bauweise-Artikel ── */
+.bauweise { border-top: 1px solid var(--linie); padding: 36px 0; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+.bauweise h2 { font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 16px; }
+.bauweise-text p { font-size: 1.02rem; line-height: 1.8; text-align: justify; hyphens: auto; margin-bottom: 14px; }
+.bauweise-text p:first-of-type::first-letter { font-size: 4.2rem; line-height: 0.8; float: left; padding: 8px 10px 0 0; color: var(--balken); }
+.bauweise-seite { border-left: 1px solid var(--linie); padding-left: 30px; }
+.bauweise-seite h4 { font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--balken); border-bottom: 1px solid var(--linie); padding-bottom: 10px; margin-bottom: 14px; }
+.bw-punkt { display: flex; gap: 10px; font-size: 0.92rem; margin-bottom: 10px; line-height: 1.5; }
+.bw-punkt b { font-family: 'Oswald', sans-serif; color: var(--balken); flex-shrink: 0; }
+/* ── Kontakt-Coupon ── */
+.kontakt { border-top: 3px solid var(--linie); border-bottom: 3px solid var(--linie); padding: 36px 30px; margin-top: 8px; background: #EAE3D4; }
+.kontakt h2 { font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.7rem, 3.6vw, 2.4rem); margin-bottom: 6px; }
+.kontakt > p { font-style: italic; color: #4E4436; margin-bottom: 22px; }
+.kontakt-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; max-width: 760px; }
+.kontakt-form input { padding: 13px 16px; border: 1px solid var(--linie); background: var(--zeitung); font-family: 'EB Garamond', serif; font-size: 0.95rem; color: var(--tinte); }
+.kontakt-form button { background: var(--tinte); color: var(--zeitung); border: none; padding: 13px 28px; font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+/* ── Sticky Masthead-Nav ── */
+.masthead { position: sticky; top: 0; z-index: 60; margin: -26px -40px 18px; padding: 11px 40px; background: rgba(242,237,226,0.94); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); border-bottom: 2px solid var(--linie); display: flex; justify-content: space-between; align-items: center; }
+.masthead .mh-logo { font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.9rem; }
+.masthead .mh-logo b { color: var(--balken); }
+.masthead nav { display: flex; gap: 26px; }
+.masthead nav a { font-family: 'Oswald', sans-serif; font-size: 0.72rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--tinte); text-decoration: none; position: relative; }
+.masthead nav a::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 1.5px; width: 0; background: var(--balken); transition: width 0.25s; }
+.masthead nav a:hover::after { width: 100%; }
+/* ── Dachformen-Tabs (Signature) ── */
+.dachformen { border-top: 3px solid var(--linie); padding: 30px 0 36px; }
+.df-kopf .lbl { font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--balken); }
+.df-kopf h2 { font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 4px 0 20px; }
+.df-tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--linie); border-radius: 2px; overflow: hidden; margin-bottom: 24px; width: fit-content; }
+.df-tab { background: transparent; border: none; border-right: 1px solid var(--linie); color: var(--tinte); padding: 11px 22px; font-family: 'Oswald', sans-serif; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+.df-tab:last-child { border-right: none; }
+.df-tab.aktiv { background: var(--tinte); color: var(--zeitung); }
+.df-buehne { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
+.df-rahmen { border: 1px solid var(--linie); background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(30,26,20,0.05) 23px 24px); position: relative; }
+.df-rahmen figcaption { font-family: 'Oswald', sans-serif; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6353; border-top: 1px solid var(--linie); padding: 8px 14px; }
+.df-rahmen svg.df-diagram { width: 100%; display: none; }
+.df-rahmen svg.df-diagram.aktiv { display: block; }
+.df-info h3 { font-family: 'EB Garamond', serif; font-weight: 500; font-size: 1.7rem; margin-bottom: 8px; }
+.df-info h3 em { font-style: italic; color: var(--balken); }
+.df-info > p { line-height: 1.75; color: #4A4236; margin-bottom: 18px; }
+.df-info .df-spec { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(30,26,20,0.15); padding: 9px 0; font-size: 0.9rem; }
+.df-info .df-spec b { font-family: 'Oswald', sans-serif; font-weight: 500; }
+.df-info .df-spec span { color: #6E6353; font-style: italic; }
+/* ── Chronik-Timeline ── */
+.chronik { border-top: 3px solid var(--linie); padding: 32px 0 36px; }
+.chronik .lbl { font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--balken); }
+.chronik h2 { font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 4px 0 24px; }
+.chronik-line { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.chr-item { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid rgba(30,26,20,0.15); }
+.chr-jahr { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 1.3rem; color: var(--balken); }
+.chr-item h4 { font-family: 'Oswald', sans-serif; font-size: 0.92rem; letter-spacing: 0.02em; margin-bottom: 4px; }
+.chr-item p { font-size: 0.88rem; line-height: 1.6; color: #4A4236; }
+/* ── Leserfragen (FAQ) ── */
+.leser { border-top: 3px solid var(--linie); padding: 32px 0 36px; }
+.leser .lbl { font-family: 'Oswald', sans-serif; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--balken); }
+.leser h2 { font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 4px 0 20px; }
+.leser-liste { max-width: 780px; }
+.leser-item { border-bottom: 1px solid rgba(30,26,20,0.18); }
+.leser-q { width: 100%; text-align: left; background: none; border: none; padding: 17px 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 1.2rem; color: var(--tinte); cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.leser-q i { font-family: 'Oswald', sans-serif; color: var(--balken); font-style: normal; font-size: 1.1rem; transition: transform 0.3s; flex-shrink: 0; }
+.leser-item.offen .leser-q i { transform: rotate(45deg); }
+.leser-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.32s ease; }
+.leser-item.offen .leser-a { grid-template-rows: 1fr; }
+.leser-a > div { overflow: hidden; }
+.leser-a p { padding-bottom: 18px; line-height: 1.75; color: #4A4236; }
+@media (max-width: 700px) {
+  body { padding: 16px 18px 24px; }
+  .masthead { margin: -16px -18px 14px; padding: 10px 18px; }
+  .masthead nav { display: none; }
+  .df-buehne { grid-template-columns: 1fr; gap: 22px; }
+  .chronik-line { grid-template-columns: 1fr; }
+  .meta-zeile span:last-child { display: none; }
+  .editorial { grid-template-columns: 1fr; }
+  .spalte + .spalte { border-left: none; border-top: 1px solid var(--linie); }
+  .stich { min-height: 300px; }
+  .rubriken { grid-template-columns: 1fr; }
+  .rubrik + .rubrik { border-left: none; border-top: 1px solid var(--linie); }
+  .baubuch-grid { grid-template-columns: 1fr; }
+  .bauweise { grid-template-columns: 1fr; gap: 24px; }
+  .bauweise-seite { border-left: none; border-top: 1px solid var(--linie); padding-left: 0; padding-top: 20px; }
+  .kontakt-form { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="masthead">
+  <span class="mh-logo">FIRST<b>HOLZ</b></span>
+  <nav>
+    <a href="#dachformen">Dachformen</a>
+    <a href="#baubuch">Baubuch</a>
+    <a href="#chronik">Chronik</a>
+    <a href="#leserfragen">Leserfragen</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+</div>
+<div class="meta-zeile">
+  <span>Ausgabe Allgäu</span>
+  <span class="mitte">Zimmerei &amp; Holzbau seit 1988</span>
+  <span>Gegründet von J. First</span>
+</div>
+
+<header class="titelkopf">
+  <h1>Holz, Handwerk<br>&amp; <em>Haltbarkeit.</em></h1>
+  <div class="unterschlagzeile">Firstholz Zimmerei · Dachstühle <b>·</b> Aufstockungen <b>·</b> Carports</div>
+</header>
+
+<section class="editorial">
+  <div class="spalte artikel">
+    <p>
+      Wer einen Dachstuhl von FIRSTHOLZ bestellt, bekommt kein Bauteil,
+      sondern ein Versprechen: heimisches Holz, abgebunden in der eigenen
+      Halle im Allgäu, aufgerichtet in zweiundsiebzig Stunden.
+    </p>
+    <p>
+      Seit 1988 verbinden wir traditionelle Zimmermannskunst mit
+      CNC-präzisem Abbund – für Dachstühle, Aufstockungen und
+      Holzrahmenbau, die Generationen tragen.
+    </p>
+    <div class="artikel-ctas">
+      <a href="#kontakt" class="btn-voll">Projekt besprechen</a>
+      <a href="#bauweise" class="btn-line">Unsere Bauweise lesen →</a>
+    </div>
+  </div>
+  <figure class="spalte stich" style="padding:0">
+    <svg viewBox="0 0 400 300" fill="none">
+      <g stroke="#A96F35" stroke-width="2.2">
+        <path d="M20 280 L200 40 L380 280"/>
+        <path d="M55 280 L200 88 L345 280"/>
+        <path d="M90 235 L310 235"/>
+        <path d="M125 188 L275 188"/>
+        <path d="M200 40 L200 280"/>
+        <path d="M90 235 L200 130 M310 235 L200 130"/>
+      </g>
+      <g stroke="#1E1A14" stroke-width="1" opacity="0.5">
+        <path d="M20 280 L380 280"/>
+      </g>
+      <g fill="#A96F35">
+        <circle cx="200" cy="40" r="5"/>
+        <circle cx="90" cy="235" r="4"/>
+        <circle cx="310" cy="235" r="4"/>
+        <circle cx="200" cy="130" r="4"/>
+      </g>
+    </svg>
+    <figcaption>Abb. 1 — Pfettendachstuhl, Abbundplan Nr. 412</figcaption>
+  </figure>
+  <div class="spalte marginalie">
+    <h3>In Zahlen</h3>
+    <div class="marg-fakt"><strong>380+</strong><span>errichtete Dachstühle</span></div>
+    <div class="marg-fakt"><strong>72 h</strong><span>durchschnittliche Aufrichtzeit</span></div>
+    <div class="marg-fakt"><strong>100 %</strong><span>Holz aus der Region</span></div>
+    <div class="marg-fakt" style="border-bottom:none"><strong>37 J.</strong><span>Familienbetrieb</span></div>
+  </div>
+</section>
+
+<section class="rubriken" id="leistungen">
+  <div class="rubrik"><h4><span>I.</span>Dachstühle</h4><p>Vom Satteldach bis zum Walmdach – abgebunden auf den Millimeter.</p></div>
+  <div class="rubrik"><h4><span>II.</span>Aufstockungen</h4><p>Wohnraum gewinnen, ohne auszuziehen: leicht, schnell, trocken gebaut.</p></div>
+  <div class="rubrik"><h4><span>III.</span>Sanierung</h4><p>Historische Dachwerke behutsam ertüchtigt und erhalten.</p></div>
+</section>
+
+<section class="dachformen" id="dachformen">
+  <div class="df-kopf">
+    <span class="lbl">Baukunde · Abb.-Tafel</span>
+    <h2>Welche Dachform trägt Ihr Haus?</h2>
+  </div>
+  <div class="df-tabs" id="dfTabs">
+    <button class="df-tab aktiv" data-i="0">Satteldach</button>
+    <button class="df-tab" data-i="1">Walmdach</button>
+    <button class="df-tab" data-i="2">Pultdach</button>
+    <button class="df-tab" data-i="3">Krüppelwalm</button>
+  </div>
+  <div class="df-buehne">
+    <figure class="df-rahmen">
+      <svg class="df-diagram aktiv" data-i="0" viewBox="0 0 240 170" fill="none" aria-label="Satteldach">
+        <g stroke="#A96F35" stroke-width="2.2" stroke-linejoin="round"><path d="M20 150 L120 40 L220 150"/><path d="M45 150 L120 68 L195 150"/><path d="M120 40 L120 150"/><path d="M55 128 L185 128"/></g>
+        <g stroke="#1E1A14" stroke-width="1" opacity="0.45"><path d="M20 150 H220"/></g>
+        <g fill="#A96F35"><circle cx="120" cy="40" r="4.5"/><circle cx="55" cy="128" r="3.5"/><circle cx="185" cy="128" r="3.5"/></g>
+      </svg>
+      <svg class="df-diagram" data-i="1" viewBox="0 0 240 170" fill="none" aria-label="Walmdach">
+        <g stroke="#A96F35" stroke-width="2.2" stroke-linejoin="round"><path d="M20 150 L75 55 H165 L220 150 Z"/><path d="M75 55 L120 95 L165 55"/><path d="M120 95 L120 150"/><path d="M20 150 L120 95 L220 150"/></g>
+        <g stroke="#1E1A14" stroke-width="1" opacity="0.45"><path d="M20 150 H220"/></g>
+        <g fill="#A96F35"><circle cx="75" cy="55" r="4.5"/><circle cx="165" cy="55" r="4.5"/><circle cx="120" cy="95" r="4"/></g>
+      </svg>
+      <svg class="df-diagram" data-i="2" viewBox="0 0 240 170" fill="none" aria-label="Pultdach">
+        <g stroke="#A96F35" stroke-width="2.2" stroke-linejoin="round"><path d="M28 150 L28 96 L212 52 L212 150 Z"/><path d="M28 96 L212 52"/><path d="M70 138 L70 85 M120 130 L120 73 M170 122 L170 61"/></g>
+        <g stroke="#1E1A14" stroke-width="1" opacity="0.45"><path d="M20 150 H220"/></g>
+        <g fill="#A96F35"><circle cx="28" cy="96" r="4.5"/><circle cx="212" cy="52" r="4.5"/></g>
+      </svg>
+      <svg class="df-diagram" data-i="3" viewBox="0 0 240 170" fill="none" aria-label="Krüppelwalmdach">
+        <g stroke="#A96F35" stroke-width="2.2" stroke-linejoin="round"><path d="M20 150 L60 78 L120 45 L180 78 L220 150"/><path d="M60 78 H180"/><path d="M120 45 L120 150"/><path d="M60 78 L120 108 L180 78"/><path d="M55 128 L185 128"/></g>
+        <g stroke="#1E1A14" stroke-width="1" opacity="0.45"><path d="M20 150 H220"/></g>
+        <g fill="#A96F35"><circle cx="120" cy="45" r="4.5"/><circle cx="60" cy="78" r="4"/><circle cx="180" cy="78" r="4"/></g>
+      </svg>
+      <figcaption id="dfCap">Abb. 5 — Satteldach, Sparren- oder Pfettenkonstruktion</figcaption>
+    </figure>
+    <div class="df-info">
+      <h3 id="dfTitel">Das <em>Satteldach</em></h3>
+      <p id="dfText">Die klassische, wirtschaftlichste Dachform: zwei geneigte Flächen, ein First. Robust, günstig einzudecken und ideal für den nachträglichen Dachausbau.</p>
+      <div class="df-spec"><b>Neigung</b><span id="dfN">30° – 45°</span></div>
+      <div class="df-spec"><b>Besonderheit</b><span id="dfB">viel Dachraum, einfache Konstruktion</span></div>
+      <div class="df-spec"><b>Gut für</b><span id="dfG">Ein- & Mehrfamilienhäuser</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="baubuch" id="baubuch">
+  <div class="baubuch-kopf">
+    <span class="lbl">Aus dem Baubuch</span>
+    <h2>Ausgeführte Arbeiten</h2>
+  </div>
+  <div class="baubuch-grid">
+    <figure class="bb-item">
+      <div class="bb-bild"><svg viewBox="0 0 200 130" fill="none"><g stroke="#A96F35" stroke-width="2"><path d="M14 116 L100 26 L186 116"/><path d="M42 116 L100 55 L158 116"/><path d="M100 26 L100 116"/></g></svg></div>
+      <figcaption>Abb. 2 — Pfettendach, Wohnhaus Sonthofen</figcaption>
+    </figure>
+    <figure class="bb-item">
+      <div class="bb-bild"><svg viewBox="0 0 200 130" fill="none"><g stroke="#A96F35" stroke-width="2"><rect x="30" y="60" width="140" height="52"/><path d="M20 60 L100 20 L180 60"/><path d="M60 112 V80 H90 V112"/></g></svg></div>
+      <figcaption>Abb. 3 — Aufstockung Mehrfamilienhaus</figcaption>
+    </figure>
+    <figure class="bb-item">
+      <div class="bb-bild"><svg viewBox="0 0 200 130" fill="none"><g stroke="#A96F35" stroke-width="2"><path d="M20 40 H180 M20 40 V112 M180 40 V112"/><path d="M20 40 L40 20 H160 L180 40"/></g></svg></div>
+      <figcaption>Abb. 4 — Carport in Lärche, Immenstadt</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chronik" id="chronik">
+  <span class="lbl">Aus der Firmengeschichte</span>
+  <h2>37 Jahre in Holz</h2>
+  <div class="chronik-line">
+    <div class="chr-item"><span class="chr-jahr">1988</span><div><h4>Die Gründung</h4><p>Josef First richtet die Zimmerei in einer gepachteten Scheune bei Sonthofen ein – zwei Gesellen, ein Hobel.</p></div></div>
+    <div class="chr-item"><span class="chr-jahr">1996</span><div><h4>Eigene Abbundhalle</h4><p>Der Bau der ersten eigenen Halle macht witterungsunabhängiges Arbeiten möglich.</p></div></div>
+    <div class="chr-item"><span class="chr-jahr">2004</span><div><h4>CNC-Abbund</h4><p>Als einer der ersten Betriebe der Region investieren wir in eine CNC-Abbundanlage.</p></div></div>
+    <div class="chr-item"><span class="chr-jahr">2011</span><div><h4>Zweite Generation</h4><p>Tochter Katrin First übernimmt die Bauleitung und den Holzrahmenbau.</p></div></div>
+    <div class="chr-item"><span class="chr-jahr">2019</span><div><h4>Aufstockungen im Bestand</h4><p>Der Trend zum Nachverdichten macht Aufstockungen zum zweiten Standbein.</p></div></div>
+    <div class="chr-item"><span class="chr-jahr">Heute</span><div><h4>380+ Dachstühle</h4><p>14 Mitarbeiter, ein voller Auftragskalender – und weiterhin Holz aus dem Allgäu.</p></div></div>
+  </div>
+</section>
+
+<section class="bauweise" id="bauweise">
+  <div class="bauweise-text">
+    <h2>Wie ein Dachstuhl bei uns entsteht</h2>
+    <p>Jeder Auftrag beginnt am Zeichentisch: Wir planen den kompletten Dachstuhl dreidimensional, bevor das erste Holz die Halle sieht. Erst dann übernimmt die CNC-Abbundanlage – millimetergenau, aber immer kontrolliert von einem Zimmermann.</p>
+    <p>Wir verarbeiten ausschließlich heimisches Fichten- und Lärchenholz aus dem Allgäu, kammergetrocknet und sortiert. Aufgerichtet wird an einem Tag – trocken, sauber und wetterfest abgedeckt.</p>
+  </div>
+  <aside class="bauweise-seite">
+    <h4>Im Überblick</h4>
+    <div class="bw-punkt"><b>Planung</b><span>3D-Abbundplan vor jedem Auftrag</span></div>
+    <div class="bw-punkt"><b>Material</b><span>Heimisches Holz, kammergetrocknet</span></div>
+    <div class="bw-punkt"><b>Abbund</b><span>CNC-präzise, handkontrolliert</span></div>
+    <div class="bw-punkt"><b>Aufrichten</b><span>In der Regel an einem Tag</span></div>
+  </aside>
+</section>
+
+<section class="leser" id="leserfragen">
+  <span class="lbl">Leserfragen an die Zimmerei</span>
+  <h2>Was uns oft gefragt wird</h2>
+  <div class="leser-liste" id="leserListe">
+    <div class="leser-item"><button class="leser-q">Wie lange dauert das Aufrichten eines Dachstuhls? <i>+</i></button><div class="leser-a"><div><p>Weil wir den kompletten Dachstuhl vorab in der Halle abbinden, steht das Tragwerk auf der Baustelle meist an einem einzigen Tag. Anschließend wird es sofort wetterfest abgedeckt.</p></div></div></div>
+    <div class="leser-item"><button class="leser-q">Können Sie auch mein bestehendes Dach aufstocken? <i>+</i></button><div class="leser-a"><div><p>In vielen Fällen ja. Holzrahmenbau ist leicht und trocken – ideal für Aufstockungen im bewohnten Bestand. Wir prüfen vorab die Statik des Bestandsgebäudes.</p></div></div></div>
+    <div class="leser-item"><button class="leser-q">Woher kommt Ihr Holz? <i>+</i></button><div class="leser-a"><div><p>Ausschließlich Fichte und Lärche aus dem Allgäu, kammergetrocknet und sortiert. Kurze Wege, nachvollziehbare Herkunft und Holz, das an unser Klima gewöhnt ist.</p></div></div></div>
+    <div class="leser-item"><button class="leser-q">Übernehmen Sie auch Sanierungen alter Dachwerke? <i>+</i></button><div class="leser-a"><div><p>Ja, die Ertüchtigung historischer Dachstühle ist eine unserer Kernkompetenzen. Wir erhalten so viel Originalsubstanz wie möglich und ergänzen behutsam.</p></div></div></div>
+  </div>
+</section>
+
+<section class="kontakt" id="kontakt">
+  <h2>Projekt besprechen</h2>
+  <p>Schicken Sie uns Ihre Idee – wir melden uns mit einem Termin.</p>
+  <form class="kontakt-form" onsubmit="return false">
+    <input type="text" placeholder="Ihr Name" aria-label="Ihr Name">
+    <input type="tel" placeholder="Telefon" aria-label="Telefon">
+    <button type="submit">Anfrage senden</button>
+  </form>
+</section>
+
+<div class="fussnote">
+  <span>Firstholz Zimmerei GmbH · Allgäu</span>
+  <span>08321 / 78 90 44</span>
+</div>
+<script>
+(function(){
+  // ── Dachformen-Tabs ──
+  var formen = [
+    { t:'Das <em>Satteldach</em>', cap:'Abb. 5 — Satteldach, Sparren- oder Pfettenkonstruktion',
+      txt:'Die klassische, wirtschaftlichste Dachform: zwei geneigte Flächen, ein First. Robust, günstig einzudecken und ideal für den nachträglichen Dachausbau.',
+      n:'30° – 45°', b:'viel Dachraum, einfache Konstruktion', g:'Ein- & Mehrfamilienhäuser' },
+    { t:'Das <em>Walmdach</em>', cap:'Abb. 6 — Walmdach mit umlaufenden Dachflächen',
+      txt:'An allen vier Seiten geneigt – dadurch besonders windstabil und wertig im Erscheinungsbild. Anspruchsvoller im Abbund, dafür ohne Giebelwände.',
+      n:'18° – 30°', b:'sehr wetterstabil, allseitig geschützt', g:'freistehende Häuser, Villen' },
+    { t:'Das <em>Pultdach</em>', cap:'Abb. 7 — Pultdach, einseitige Neigung',
+      txt:'Eine einzige geneigte Fläche – modern, klar und ideal für Photovoltaik. Nach Süden ausgerichtet holt es das Maximum aus Sonne und Raumhöhe.',
+      n:'8° – 25°', b:'optimal für PV, moderne Optik', g:'Neubau, Anbauten, Carports' },
+    { t:'Der <em>Krüppelwalm</em>', cap:'Abb. 8 — Krüppelwalmdach, verkürzter Walm',
+      txt:'Ein Satteldach mit abgeschrägter Giebelspitze – die charmante Allgäuer Mischung: mehr Wetterschutz am Giebel, trotzdem viel Dachraum.',
+      n:'25° – 40°', b:'geschützter Giebel, regionaltypisch', g:'Landhäuser, Bestandssanierung' }
+  ];
+  var tabs = document.getElementById('dfTabs');
+  var diags = document.querySelectorAll('.df-diagram');
+  var dfT = document.getElementById('dfTitel'), dfX = document.getElementById('dfText'), dfC = document.getElementById('dfCap'),
+      dfN = document.getElementById('dfN'), dfB = document.getElementById('dfB'), dfG = document.getElementById('dfG');
+  function zeigeForm(i){
+    var f = formen[i];
+    dfT.innerHTML = f.t; dfX.textContent = f.txt; dfC.textContent = f.cap;
+    dfN.textContent = f.n; dfB.textContent = f.b; dfG.textContent = f.g;
+    for (var k=0;k<diags.length;k++) diags[k].classList.toggle('aktiv', k===i);
+    var bs = tabs.querySelectorAll('.df-tab');
+    for (var j=0;j<bs.length;j++) bs[j].classList.toggle('aktiv', j===i);
+  }
+  if (tabs) tabs.addEventListener('click', function(e){ var b = e.target.closest('.df-tab'); if(b) zeigeForm(+b.dataset.i); });
+  // ── Leserfragen (FAQ) ──
+  var leser = document.getElementById('leserListe');
+  if (leser) leser.addEventListener('click', function(e){
+    var b = e.target.closest('.leser-q'); if(!b) return;
+    b.parentElement.classList.toggle('offen');
+  });
+})();
+</script>
+</body>
+</html>
